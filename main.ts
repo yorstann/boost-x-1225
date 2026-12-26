@@ -1,13 +1,22 @@
-// Boost X entry (25 Dec 2026 edition): hand the list of X posts to the
-// house by copying POSTS.json into the output directory the runner provides.
+// Boost X, 25 December 2026 round.
+//
+// The four quote posts for this edition live in POSTS.json next to this
+// file. When the house runner executes the entry, all it needs is that
+// list delivered into its output folder, so this script does exactly
+// one job: make sure the folder exists, then copy the list across.
 import { copyFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 
-const botDir = process.env.MAKEFUN_BOT_DIR ?? ".";
+// The runner passes both locations through the environment. The
+// fallbacks (current directory in, ./out for results) keep a manual
+// local run useful for a quick sanity check before submitting.
+const entryDir = process.env.MAKEFUN_BOT_DIR ?? ".";
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "out";
 
 mkdirSync(outputDir, { recursive: true });
-const source = join(botDir, "POSTS.json");
-const target = join(outputDir, "POSTS.json");
-copyFileSync(source, target);
-console.log(`copied ${source} -> ${target}`);
+
+const listIn = join(entryDir, "POSTS.json");
+const listOut = join(outputDir, "POSTS.json");
+copyFileSync(listIn, listOut);
+
+console.log(`POSTS.json delivered: ${listIn} -> ${listOut}`);
